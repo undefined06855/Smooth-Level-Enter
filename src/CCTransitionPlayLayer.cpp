@@ -12,6 +12,7 @@ void setFakeIsRunningRecursive(cocos2d::CCNode* node, bool isRunning) {
 namespace status { class Manager : public cocos2d::CCNode {}; } // megahack status
 class LevelLayer : public cocos2d::CCNode {}; // gdguesser level page
 class ModSettingsPopup : public cocos2d::CCNode {}; // geode settings popup
+class ListCarouselLayer : public cocos2d::CCNode {};
 
 void CCTransitionPlayLayer::onEnter() {
     CCScene::onEnter();
@@ -400,6 +401,26 @@ void CCTransitionPlayLayer::animateOutScene() {
         if (auto node = gdgLevelLayer->getChildByID("back-menu")) left.push_back(node);
 
         fixMenuAnchorPoint(gdgLevelLayer->getChildByID("button-menu"));
+    }
+
+    auto carouselLayer = m_pOutScene->getChildByType<ListCarouselLayer>(0);
+    if (carouselLayer) {
+        if (auto node = carouselLayer->getChildByID("ground-layer")) down.push_back(node);
+        if (auto node = carouselLayer->getChildByID("title-label")) up.push_back(node);
+        if (auto node = carouselLayer->getChildByID("creator-label")) up.push_back(node);
+        if (auto node = carouselLayer->getChildByID("back-button")) left.push_back(node);
+        if (auto node = carouselLayer->getChildByID("level-info-button")) right.push_back(node);
+        if (auto node = carouselLayer->getChildByID("reload-button")) right.push_back(node);
+        if (auto node = carouselLayer->getChildByID("favorite-button")) right.push_back(node);
+        if (auto node = carouselLayer->getChildByID("claim-button")) left.push_back(node);
+        if (auto node = carouselLayer->getChildByID("death-tracker-button")) right.push_back(node);
+        if (auto node = carouselLayer->getChildByID("left-button")) left.push_back(node);
+        if (auto node = carouselLayer->getChildByID("right-button")) right.push_back(node);
+        if (auto node = carouselLayer->getChildByID("music-label")) down.push_back(node);
+        if (auto node = carouselLayer->getChildByID("downloads-container")) left.push_back(node);
+        if (auto node = carouselLayer->getChildByID("completions-container")) left.push_back(node);
+        if (auto node = carouselLayer->getChildByID("likes-container")) left.push_back(node);
+        if (auto node = carouselLayer->getChildByID("scroll-layer")) scale.push_back(node);
     }
 
     if (auto modSettingsPopup = m_pOutScene->getChildByType<ModSettingsPopup>(0)) scale.push_back(modSettingsPopup);
