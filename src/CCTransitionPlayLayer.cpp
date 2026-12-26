@@ -216,6 +216,11 @@ void CCTransitionPlayLayer::onEnter() {
 
             playLayer->m_shaderLayer->m_sprite->setBlendFunc(origShaderLayerBlendFunc);
 
+            // the sprite is only in the scene while a shader is active, otherwise the fade in is still paused -
+            // it would play on the first shader, and cocos skips drawing at opacity 0, so the level goes black
+            playLayer->m_shaderLayer->m_sprite->stopAllActions();
+            playLayer->m_shaderLayer->m_sprite->setOpacity(255);
+
             CCTransitionScene::finish();
             if (rewindBackground) rewindBackground->setVisible(true);
             if (!isPlayer2Running) setFakeIsRunningRecursive(playLayer->m_player2, false);
